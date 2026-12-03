@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+  <title>BaliStay &ndash; Rekomendasi Penginapan di Bali</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+  <script>document.documentElement.classList.add('js')</script>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <link href="animasi.css" rel="stylesheet">
+</head>
+
+<body class="onhome">
+
+  <!-- Layar pembuka -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <i class="lp lp-t"></i><i class="lp lp-b"></i>
+    <div class="lcore">
+      <svg viewBox="0 0 32 32" width="84" height="84" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" style="--i:0" d="M16 28V12"/>
+        <path pathLength="1" style="--i:1" d="M16 12C12 6 6 6 3 9c4 0 8 1 13 3z"/>
+        <path pathLength="1" style="--i:2" d="M16 12c4-6 10-6 13-3-4 0-8 1-13 3z"/>
+        <path pathLength="1" style="--i:3" d="M16 16c-3-2-7-2-10 0 4 0 7 .5 10 0z"/>
+        <path pathLength="1" style="--i:4" d="M16 16c3-2 7-2 10 0-4 0-7 .5-10 0z"/>
+      </svg>
+      <b>BaliStay</b>
+      <span class="lbar"><em></em></span>
+    </div>
+  </div>
+
+  <!-- Penanda progres scroll -->
+  <div class="sprog" id="sprog" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="logo" onclick="go('home')">
+        <svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 32 32" width="30">
+          <path d="M16 28V12M16 12C12 6 6 6 3 9c4 0 8 1 13 3zM16 12c4-6 10-6 13-3-4 0-8 1-13 3zM16 16c-3-2-7-2-10 0 4 0 7 .5 10 0zM16 16c3-2 7-2 10 0-4 0-7 .5-10 0z"></path>
+        </svg>
+        BaliStay
+      </div>
+      <nav>
+        <button class="t" data-v="home" onclick="go('home')">Beranda</button>
+        <button class="t" data-v="need" onclick="go('need')">Cari Penginapan</button>
+        <button aria-label="Favorit" class="favbtn" data-v="favs" onclick="go('favs')">
+          &hearts;
+          <span class="badge" id="fcount">0</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mmenu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+    <div class="mmenu" id="mmenu">
+      <button type="button" data-go="home" style="--i:0"><i>⌂</i>Beranda</button>
+      <button type="button" data-go="need" style="--i:1"><i>⚙</i>Cari sesuai kebutuhan</button>
+      <button type="button" data-go="sim" style="--i:2"><i>◈</i>Cari hotel serupa</button>
+      <button type="button" data-go="favs" style="--i:3"><i>♥</i>Favorit<em id="mfc">0</em></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="wrap">
+          <h1>
+            <span class="w"><span style="--i:0">Temukan</span></span>
+            <span class="w"><span style="--i:1">Penginapan</span></span>
+            <span class="w"><span style="--i:2">Terbaik</span></span>
+            <span class="w"><span style="--i:3">di</span></span>
+            <span class="w"><span style="--i:4">Bali</span></span>
+          </h1>
+          <p>Rekomendasi penginapan sesuai kebutuhanmu, atau temukan penginapan serupa yang kamu sukai.</p>
+          <div class="hcards">
+            <button class="hc" onclick="go('need')">
+              <i>⚙</i>
+              <b>Cari Sesuai Kebutuhan</b>
+              <span>Atur budget, rating, lokasi, dan tipe penginapan.</span>
+              <em>&rsaquo;</em>
+            </button>
+            <button class="hc alt" onclick="go('sim')">
+              <i>◈</i>
+              <b>Cari Hotel Serupa</b>
+              <span>Temukan penginapan dengan karakteristik yang mirip.</span>
+              <em>&rsaquo;</em>
+            </button>
+          </div>
+        </div>
+        <div class="hfloat" id="hfloat"></div>
+        <div class="hwave" aria-hidden="true">
+          <svg viewBox="0 0 2880 90" preserveAspectRatio="none" class="wv1"><path d="M0 90 L0 54.9 L24 58.6 L48 61.3 L72 62.7 L96 62.5 L120 60.7 L144 57.6 L168 53.4 L192 48.6 L216 43.8 L240 39.4 L264 35.9 L288 33.6 L312 32.4 L336 32.3 L360 33.1 L384 34.3 L408 35.6 L432 36.7 L456 37.4 L480 37.6 L504 37.5 L528 37.1 L552 36.9 L576 37.2 L600 38.2 L624 40.1 L648 43.0 L672 46.7 L696 50.8 L720 54.9 L744 58.6 L768 61.3 L792 62.7 L816 62.5 L840 60.7 L864 57.6 L888 53.4 L912 48.6 L936 43.8 L960 39.4 L984 35.9 L1008 33.6 L1032 32.4 L1056 32.3 L1080 33.1 L1104 34.3 L1128 35.6 L1152 36.7 L1176 37.4 L1200 37.6 L1224 37.5 L1248 37.1 L1272 36.9 L1296 37.2 L1320 38.2 L1344 40.1 L1368 43.0 L1392 46.7 L1416 50.8 L1440 54.9 L1464 58.6 L1488 61.3 L1512 62.7 L1536 62.5 L1560 60.7 L1584 57.6 L1608 53.4 L1632 48.6 L1656 43.8 L1680 39.4 L1704 35.9 L1728 33.6 L1752 32.4 L1776 32.3 L1800 33.1 L1824 34.3 L1848 35.6 L1872 36.7 L1896 37.4 L1920 37.6 L1944 37.5 L1968 37.1 L1992 36.9 L2016 37.2 L2040 38.2 L2064 40.1 L2088 43.0 L2112 46.7 L2136 50.8 L2160 54.9 L2184 58.6 L2208 61.3 L2232 62.7 L2256 62.5 L2280 60.7 L2304 57.6 L2328 53.4 L2352 48.6 L2376 43.8 L2400 39.4 L2424 35.9 L2448 33.6 L2472 32.4 L2496 32.3 L2520 33.1 L2544 34.3 L2568 35.6 L2592 36.7 L2616 37.4 L2640 37.6 L2664 37.5 L2688 37.1 L2712 36.9 L2736 37.2 L2760 38.2 L2784 40.1 L2808 43.0 L2832 46.7 L2856 50.8 L2880 54.9 L2880 90 Z"/></svg>
+          <svg viewBox="0 0 2880 90" preserveAspectRatio="none" class="wv2"><path d="M0 90 L0 64.5 L24 67.4 L48 69.9 L72 71.8 L96 72.8 L120 72.9 L144 72.0 L168 70.1 L192 67.4 L216 64.1 L240 60.5 L264 56.9 L288 53.5 L312 50.8 L336 48.9 L360 47.9 L384 47.9 L408 48.9 L432 50.7 L456 53.2 L480 55.9 L504 58.7 L528 61.3 L552 63.3 L576 64.6 L600 65.0 L624 64.5 L648 63.1 L672 61.0 L696 58.4 L720 55.5 L744 52.6 L768 50.1 L792 48.2 L816 47.2 L840 47.1 L864 48.0 L888 49.9 L912 52.6 L936 55.9 L960 59.5 L984 63.1 L1008 66.5 L1032 69.2 L1056 71.1 L1080 72.1 L1104 72.1 L1128 71.1 L1152 69.3 L1176 66.8 L1200 64.1 L1224 61.3 L1248 58.7 L1272 56.7 L1296 55.4 L1320 55.0 L1344 55.5 L1368 56.9 L1392 59.0 L1416 61.6 L1440 64.5 L1464 67.4 L1488 69.9 L1512 71.8 L1536 72.8 L1560 72.9 L1584 72.0 L1608 70.1 L1632 67.4 L1656 64.1 L1680 60.5 L1704 56.9 L1728 53.5 L1752 50.8 L1776 48.9 L1800 47.9 L1824 47.9 L1848 48.9 L1872 50.7 L1896 53.2 L1920 55.9 L1944 58.7 L1968 61.3 L1992 63.3 L2016 64.6 L2040 65.0 L2064 64.5 L2088 63.1 L2112 61.0 L2136 58.4 L2160 55.5 L2184 52.6 L2208 50.1 L2232 48.2 L2256 47.2 L2280 47.1 L2304 48.0 L2328 49.9 L2352 52.6 L2376 55.9 L2400 59.5 L2424 63.1 L2448 66.5 L2472 69.2 L2496 71.1 L2520 72.1 L2544 72.1 L2568 71.1 L2592 69.3 L2616 66.8 L2640 64.1 L2664 61.3 L2688 58.7 L2712 56.7 L2736 55.4 L2760 55.0 L2784 55.5 L2808 56.9 L2832 59.0 L2856 61.6 L2880 64.5 L2880 90 Z"/></svg>
+        </div>
+      </div>
+
+      <div class="wrap stats" data-stagger>
+        <div class="stat"><b data-count="0" id="st-h">0</b><span>penginapan terdata</span></div>
+        <div class="stat"><b data-count="0" id="st-a">0</b><span>kawasan di seluruh Bali</span></div>
+        <div class="stat"><b data-count="0" id="st-c">0</b><span>jenis penginapan</span></div>
+        <div class="stat"><b data-count="0" id="st-r">0</b><span>ulasan pengunjung</span></div>
+      </div>
+
+      <div class="band">
+        <div class="wrap">
+          <div class="bhead">
+            <h2 data-rv>Kawasan populer</h2>
+            <p data-rv>Belum tahu mau menginap di mana? Mulai dari salah satu kawasan ini.</p>
+          </div>
+          <div class="kgrid" id="kgrid" data-stagger></div>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="wrap">
+          <div class="bhead">
+            <h2 data-rv>Cara kerja BaliStay</h2>
+            <p data-rv>Tiga langkah dari preferensi sampai daftar rekomendasi.</p>
+          </div>
+          <div class="steps" data-draw data-stagger>
+            <div class="step">
+              <b>1</b>
+              <h3>Pilih cara mencari</h3>
+              <p>Atur kebutuhanmu seperti budget, rating, lokasi, dan jenis penginapan. Atau pilih satu penginapan yang kamu suka sebagai acuan.</p>
+            </div>
+            <div class="step">
+              <b>2</b>
+              <h3>Sistem menghitung kemiripan</h3>
+              <p>Setiap penginapan diberi jarak Euclid berbobot (harga, rating, jumlah ulasan, dan bintang hotel) ke preferensimu atau ke hotel acuan. Kamu menentukan faktor mana yang paling penting. Makin kecil jaraknya, makin cocok.</p>
+            </div>
+            <div class="step">
+              <b>3</b>
+              <h3>Bandingkan hasilnya</h3>
+              <p>Urutkan daftar, saring berdasarkan lokasi dan jenis penginapan, buka peta, dan simpan favorit. Rumus perhitungannya bisa dibuka langkah demi langkah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sfoot">
+        <div class="wrap">
+          <div class="sf-top">
+            <div class="sf-brand">
+              <svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 32 32" width="30">
+                <path d="M16 28V12M16 12C12 6 6 6 3 9c4 0 8 1 13 3zM16 12c4-6 10-6 13-3-4 0-8 1-13 3zM16 16c-3-2-7-2-10 0 4 0 7 .5 10 0zM16 16c3-2 7-2 10 0-4 0-7 .5-10 0z"></path>
+              </svg>
+              <b>BaliStay</b>
+              <p>Rekomendasi penginapan di Bali berdasarkan kebutuhan dan kemiripan.</p>
+            </div>
+            <div class="sf-links">
+              <button type="button" onclick="go('need')">Cari sesuai kebutuhan</button>
+              <button type="button" onclick="go('sim')">Cari hotel serupa</button>
+              <button type="button" onclick="go('favs')">Favorit saya</button>
+            </div>
+          </div>
+          <p class="sf-note">Data penginapan berasal dari hasil scraping Tiket.com. Posisi di peta diperkirakan dari kecamatan, dengan akurasi sekitar 1–2 km.</p>
+        </div>
+      </footer>
+    </section>
+
+    <section hidden id="need">
+      <div class="wrap narrow">
+        <button aria-label="Kembali" class="back" onclick="go('home')">&larr;</button>
+        <h1 class="pt">Cari Sesuai Kebutuhan</h1>
+        <p class="ps">Pilih lokasi dan atur preferensimu. Tidak harus semuanya diisi.</p>
+        <div class="box">
+          <h3>Lokasi</h3>
+          <div class="lbw" id="lb-need"></div>
+        </div>
+        <div class="box">
+          <h3>Preferensi</h3>
+          <button class="field fbtn" onclick="openPref()">
+            <span>🛏</span>
+            <span id="needsum" style="color:var(--mut)"></span>
+          </button>
+        </div>
+        <button class="bigbtn" onclick="searchNeed()">🔍 Cari Penginapan</button>
+      </div>
+    </section>
+
+    <section hidden id="sim">
+      <div class="wrap narrow">
+        <button aria-label="Kembali" class="back" onclick="go('home')">&larr;</button>
+        <h1 class="pt">Cari Hotel Serupa</h1>
+        <p class="ps">Pilih penginapan yang kamu sukai, lalu lihat rekomendasi yang paling mirip berdasarkan harga, rating, jumlah ulasan, dan bintang hotel.</p>
+        <div class="box" id="acuan"></div>
+        <button class="bigbtn" onclick="searchSim()">🔍 Cari Penginapan Serupa</button>
+      </div>
+    </section>
+
+    <section hidden id="results">
+      <div class="wrap">
+        <div class="crumb">
+          <button onclick="go('home')">⌂ Beranda</button>
+          <span>&rsaquo;</span>
+          <b>Hasil Rekomendasi</b>
+        </div>
+        <h1 class="pt">Penginapan yang Mungkin Kamu Suka</h1>
+        <p class="ps" id="rsub"></p>
+        <div class="pillrow" id="chips"></div>
+        <button class="btn ghost sm xbtn" hidden id="xbtn" onclick="openExplain()">ⓘ Cara perhitungan Euclid untuk hasil teratas</button>
+        <div class="rbar">
+          <span id="rcount"></span>
+          <div class="pillrow">
+            <div class="lbw" id="lb-res"></div>
+            <div class="cbw" id="cb-res"></div>
+            <button class="btn ghost sm" onclick="openPref()">✎ Ubah pencarian</button>
+            <button class="btn ghost sm" id="mapbtn" onclick="toggleMap()">🗺 Peta</button>
+            <label class="sort">
+              Urutkan:
+              <select id="sort" onchange="S.sort=this.value;paint()">
+                <option value="rel">Paling Relevan</option>
+                <option value="pa">Harga terendah</option>
+                <option value="pd">Harga tertinggi</option>
+                <option value="rt">Rating tertinggi</option>
+                <option value="rv">Ulasan terbanyak</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid" id="grid">
+          <div id="list"></div>
+          <aside class="mapbox" hidden id="mapaside">
+            <div id="map"></div>
+            <div class="cap" id="mcap"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section hidden id="favs">
+      <div class="wrap">
+        <div class="rhead">
+          <h2>Penginapan favorit</h2>
+        </div>
+        <div id="flist" style="max-width:860px;padding-bottom:40px"></div>
+      </div>
+    </section>
+
+    <section hidden id="detail">
+      <div class="wrap">
+        <div class="dhead">
+          <button aria-label="Kembali" class="back" onclick="backFromDetail()">&larr;</button>
+          <h2>Detail Penginapan</h2>
+        </div>
+        <div id="dbody2"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="pm">
+    <div aria-label="Atur preferensi" aria-modal="true" class="sheet" role="dialog">
+      <button aria-label="Tutup" class="x" onclick="closeM('pm')">&times;</button>
+      <h2>Atur Preferensi Penginapan</h2>
+      <p class="sub">Pilih kriteria yang kamu inginkan. Tidak harus semuanya!</p>
+      <div class="pref">
+        <div id="crits"></div>
+        <div class="pane" id="pane"></div>
+      </div>
+      <div class="wbox" id="wbox"></div>
+      <div class="foot">
+        <button class="btn ghost" onclick="resetC()">&olarr; Reset</button>
+        <button class="btn" id="apply" onclick="applyPref()">Terapkan</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="em">
+    <div class="sheet" id="ebody"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Data & aplikasi dimuat berurutan oleh muat-data.js:
+       data.js, perhitungan.js, website.js, efek.js -->
+  <script src="data-bawaan.js"></script>
+  <script src="muat-data.js"></script>
+</body>
+
+</html>

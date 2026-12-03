@@ -1,0 +1,20 @@
+Taruh file data hotel di folder ini dengan nama:
+  hotel.xlsx   (atau hotel.xls / hotel.csv)
+Jika ada beberapa, yang dipakai berurutan: hotel.xlsx -> hotel.xls -> hotel.csv.
+Lalu buka website lewat jalankan.bat (Windows) atau jalankan.sh (Mac/Linux).
+
+Dua format kolom yang didukung (baris pertama = judul kolom):
+
+A) Format hasil scraping Tiket.com (CSV pemisah ; atau Excel)
+   Title | Price Starts From | Rating | Review Count | Location | Category | Star Hotel/Villa/Resort | Facilities
+   - Location berformat "Kecamatan, Kabupaten"
+   - Tidak ada koordinat: posisi diambil dari hotel yang namanya sudah dikenal,
+     atau diperkirakan dari titik tengah kecamatannya.
+
+B) Format lengkap (lihat TEMPLATE_format_excel.xlsx)
+   Nama | Harga | Rating | Ulasan | Kecamatan | Kabupaten | Jenis | Bintang | Lat | Lng
+   + 12 kolom fasilitas berisi 1/0: Kolam renang, WiFi, AC, Spa, Sarapan, Parkir,
+     Antar jemput bandara, Restoran, Pusat kebugaran, Fasilitas anak,
+     Resepsionis 24 jam, Bar/lounge
+
+Rating boleh ditulis 4,5 atau 4.5. Hotel dengan nama sama hanya dihitung sekali.
